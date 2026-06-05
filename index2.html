@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Blue Nation | United in Service – United in Purpose</title>
+    <meta name="description" content="A premium national platform for active and retired law enforcement professionals. Fostering unity, camaraderie, and mutual respect across all agencies and jurisdictions.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Police Blue Nation | United in Service">
+    <meta property="og:description" content="A neutral, unifying space where all members of law enforcement—past and present—can find common ground.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.policebluenation.org">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <!-- AOS Animations -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Design System Global CSS -->
+    <style>
+        :root {
+            --primary: #0A192F;
+            --secondary: #172A45;
+            --accent: #0066FF;
+            --accent-hover: #0052CC;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border-radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+ body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .bg-dark-tactical {
+            background-color: var(--primary);
+            color: #ffffff;
+            background: linear-gradient(135deg, #0A192F 0%, #060D1A 100%);
+        }
+        .bg-dark-tactical h2, .bg-dark-tactical h3 {
+            color: #ffffff;
+        }
+
+        /* Buttons Component System */
+        .btn-tactical {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            border: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-tactical:hover {
+            background-color: var(--accent-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-outline-tactical {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            border: 2px solid #ffffff;
+            transition: var(--transition);
+        }
+
+        .btn-outline-tactical:hover {
+            background-color: #ffffff;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Sticky Navbar Styling */
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            transition: var(--transition);
+            z-index: 1050;
+        }
+        
+        .navbar-custom .nav-link {
+            color: #0F172A !important;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Card System */
+        .tactical-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .tactical-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .tactical-card-dark {
+            background: var(--secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            transition: var(--transition);
+        }
+
+        /* Form Components */
+        .form-control-tactical {
+            background-color: #ffffff;
+            border: 2px solid #E2E8F0;
+            padding: 14px;
+            border-radius: var(--border-radius);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .form-control-tactical:focus {
+            border-color: var(--accent);
+            box-shadow: none;
+            outline: 0;
+        }
+
+        .section-badge {
+            background-color: rgba(0, 102, 255, 0.1);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Magazine Cover Wrapper */
+        .magazine-wrapper {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            background: #000;
+        }
+        .magazine-wrapper:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Custom width controller replacing Tailwind utility styles */
+        .bootstrap-header-container {
+            max-width: 750px;
+        }
+
+        /* Fixes spacing overlaps on mobile screens */
+        @media (max-width: 991.98px) {
+            .navbar-brand div {
+                width: 50px !important;  
+                height: 50px !important;
+                margin-right: 10px !important;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+		
+		.hvr-accent { transition: var(--transition); }
+        .hvr-accent:hover { color: var(--accent) !important; }
+    </style>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Police Blue Nation",
+      "url": "https://www.policebluenation.org",
+      "description": "A national platform built for those who have served or are serving in law enforcement, dedicated to fostering unity, camaraderie, and mutual respect.",
+      "knowsAbout": ["Law Enforcement Advocacy", "Police Community Support", "Law Enforcement Peer Networks"]
+    }
+    </script>
+</head>
+<body>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Sticky Navbar -->
+<!-- Sticky Navbar (Reduced Vertical Footprint) -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm py-1" style="min-height: 75px;">
+    <div class="container position-relative">
+        
+        <!-- Overhanging Logo Anchor Frame -->
+        <a class="navbar-brand d-flex align-items-center py-0" href="#" style="position: relative; z-index: 1060;">
+            <!-- Confirmed, perfectly centered and flushing logo position -->
+            <div style="width: 155px; height: 108px; position: absolute; top: -70%; left: 0; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1)); transition: var(--transition); z-index: 1070;">
+                <img src="assets/logo.jpg" alt="Police Blue Nation Logo" class="w-100 h-100 object-fit-contain">
+            </div>
+            
+            <!-- Safe multi-device typography layout frame -->
+            <div class="ms-0 ms-lg-5" style="padding-left: 135px;">
+                <span class="text-dark" style="font-family: 'Inter', -apple-system, sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 2.5px; text-transform: uppercase;">
+                    POLICE BLUE <span style="color: #0066FF; font-weight: 800;">NATION</span>
+                </span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Streamlined Navigation Links -->
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center" style="font-size: 0.9rem;">
+                <li class="nav-item"><a class="nav-link px-2" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#representation">Reps</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#magazines">Magazines</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#articles">Articles</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#support">Resources</a></li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a href="#connect" class="btn btn-tactical py-1.5 px-3" style="font-size: 0.85rem;">Join</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+    <!-- Hero Section (Split-Column Style) -->
+    <section class="bg-dark-tactical d-flex align-items-center" style="min-height: 80vh;">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="section-badge" style="background: rgba(0,102,255,0.2); color: #fff; border: 1px solid var(--accent);">United in Service – United in Purpose</span>
+                    <h1 class="display-4 text-white fw-800 mb-4">A National Platform for the Law Enforcement Community</h1>
+                    <p class="lead text-white-50 mb-4">Dedicated to fostering unity, camaraderie, and mutual respect among those who carry or have carried the responsibility of keeping the peace across departments, agencies, and jurisdictions.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#connect" class="btn btn-tactical">Connect With Us</a>
+                        <a href="#about" class="btn btn-outline-tactical">Our Identity Matrix</a>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="tactical-card-dark p-4 border border-secondary text-center">
+                        <i class="bi bi-people display-4 mb-3 d-block" style="color: var(--accent) !important;"></i>
+                        <h3 class="h4 mb-3 text-white">Honor. Share. Stand.</h3>
+                        <p class="text-white-50 small mb-4">This is a space where stories are shared, support is offered, and experiences are honored—across borders and generations.</p>
+                        <a href="#connect" class="w-100 btn btn-tactical">Secure Access Registration</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <span class="section-badge">Platform Overview</span>
+                    <h2 class="h1 mb-4">About Police Blue Nation</h2>
+                    <p class="text-muted lead mb-4">POLICE BLUE NATION is a national ecosystem built intentionally for those who have served or are actively serving in law enforcement domains.</p>
+                    <p class="text-muted mb-4">We believe that regardless of agency, rank, or geographic borders, the strength of a community directly relies on its connection matrix. We exist to celebrate, support, and stand by those who hold the line.</p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-5 bg-light rounded border border-light">
+                        <h3 class="h4 mb-3"><i class="bi bi-bookmark-star-fill me-2" style="color:var(--accent);"></i>Our Primary Mission</h3>
+                        <p class="text-muted mb-0">To unite all members of law enforcement under one umbrella. Together, across every operational tier and community jurisdiction, we uphold and cement the values of foundational service, professional integrity, and unyielding brotherhood.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neutrality Matrix -->
+    <section class="bg-light border-top border-bottom">
+        <div class="container">
+            <div class="text-center bootstrap-header-container mx-auto mb-5" data-aos="fade-up">
+                <span class="section-badge">Neutral Alliance Standards</span>
+                <h2 class="h1">A Unifying Open Architecture</h2>
+                <p class="text-muted">We are a neutral space designed for common ground, operating independently alongside all existing formal entities.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white p-4 rounded text-center border h-100">
+                        <i class="bi bi-x-circle text-danger fs-3 mb-2 d-block"></i>
+                        <h4 class="h6 fw-700 text-uppercase">Not a Union</h4>
+                        <p class="small text-muted mb-0">We handle no labor negotiation mechanics or bargaining tasks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white p-4 rounded text-center border h-100">
+                        <i class="bi bi-x-circle text-danger fs-3 mb-2 d-block"></i>
+                        <h4 class="h6 fw-700 text-uppercase">Not an Association</h4>
+                        <p class="small text-muted mb-0">We impose no standard association structural restrictions or bounds.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-white p-4 rounded text-center border h-100">
+                        <i class="bi bi-x-circle text-danger fs-3 mb-2 d-block"></i>
+                        <h4 class="h6 fw-700 text-uppercase">Not a Fraternal Order</h4>
+                        <p class="small text-muted mb-0">We operate as an open platform accessible to all active networks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-white p-4 rounded text-center border h-100">
+                        <i class="bi bi-check-circle text-success fs-3 mb-2 d-block"></i>
+                        <h4 class="h6 fw-700 text-uppercase">Zero Competition</h4>
+                        <p class="small text-muted mb-0">Completely complementary to FOP, PBA, and all regional organizations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Represent -->
+    <section id="representation" class="bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <span class="section-badge">Spectrum of Service</span>
+                    <h2 class="h1 mb-4">Who We Represent</h2>
+                    <p class="text-muted mb-4">If you’ve worn the badge and held the line, this space speaks your language. We proudly reflect the voices of professionals across the complete law enforcement spectrum.</p>
+                    <div class="p-4 rounded" style="background: var(--primary);">
+                        <h4 class="h6 text-white text-uppercase fw-600 mb-2">Operational Boundary Notice</h4>
+                        <p class="small text-white-50 mb-0">From local municipalities to complex federal intelligence frameworks, your lineage is protected and hosted here.</p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-building me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">CITY POLICE OFFICERS</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="150">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-house me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">TOWN POLICE OFFICERS</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-shield-shaded me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">STATE TROOPERS / HIGHWAY PATROL</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="250">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-star-fill me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">SHERIFF’S DEPARTMENTS</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-tree me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">GAME WARDENS & CONSERVATION</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" data-aos="fade-up" data-aos-delay="350">
+                            <div class="p-3 bg-light border rounded d-flex align-items-center">
+                                <i class="bi bi-globe2 me-3 fs-4" style="color:var(--accent)!important;"></i>
+                                <span class="fw-600 small text-dark">FEDERAL AGENCIES: FBI, DEA, ATF, CBP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Magazines Section -->
+    <section id="magazines" class="bg-light border-top border-bottom">
+        <div class="container">
+            <div class="text-center bootstrap-header-container mx-auto mb-5" data-aos="fade-up">
+                <span class="section-badge">Print & Digital Publications</span>
+                <h2 class="h1">Police Blue Nation Magazines</h2>
+                <p class="text-muted">Explore our collection of tactical journals, operational memoirs, and jurisdictional law updates.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Magazine 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="magazine-wrapper">
+                        <img src="assets/magz_june.png" alt="The Blue Line Sentinel Issue 1" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">Michael Barron - Life behind the badge 108 to protect and serve</h3>
+                            <p class="small text-white-50 mb-0">June 2026 Issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magazine 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="magazine-wrapper">
+                        <img src="assets/may_2026.png" alt="Tactical & Jurisdictional Review Issue 2" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">Candlelight vigil</h3>
+                            <p class="small text-white-50 mb-0">May 2026 Issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magazine 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="magazine-wrapper">
+                        <img src="assets/2025_memorial.png" alt="State Tracker Chronicle" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">2025-Fallen Officers Memorial</h3>
+                            <p class="small text-white-50 mb-0">Special Memorial Issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magazine 4 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="magazine-wrapper">
+                        <img src="assets/april_2026.png" alt="Federal Watch Journal" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">War stories Fallen officers</h3>
+                            <p class="small text-white-50 mb-0">April 2026 Issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magazine 5 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="magazine-wrapper">
+                        <img src="assets/march_2026.png" alt="The Shield & Brotherhood Memoir" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">Supporting Law Enforcement in Texas</h3>
+                            <p class="small text-white-50 mb-0">March 2026 Issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magazine 6 -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="magazine-wrapper">
+                        <img src="assets/feb_2026.png" alt="Command & Rank Intelligence" loading="lazy" class="w-100 d-block opacity-75" style="height: 420px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(15,23,42,0.95));">
+                            <h3 class="h5 text-white mb-1">US Marshals</h3>
+                            <p class="small text-white-50 mb-0">Feb 2026 Issue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="bg-white">
+        <div class="container">
+            <div class="text-center bootstrap-header-container mx-auto mb-5" data-aos="fade-up">
+                <span class="section-badge">Intelligence Hub</span>
+                <h2 class="h1">Featured Intelligence & Articles</h2>
+                <p class="text-muted">Shared perspectives, historical accounts, and continuous operational guidance from field veterans.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <article class="tactical-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="text-primary fw-600 small d-block mb-2 text-uppercase tracking-wider">Camaraderie & History</span>
+                            <h3 class="h5 mb-3">Bridging the Inter-Agency Gap: Mutual Respect in the Field</h3>
+                            <p class="text-muted small">How communication pathways between municipal forces and state troopers optimize response architectures.</p>
+                        </div>
+                        <a href="#" class="text-primary fw-600 text-decoration-none mt-3">Read Briefing <i class="bi bi-arrow-right"></i></a>
+                    </article>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <article class="tactical-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="text-primary fw-600 small d-block mb-2 text-uppercase tracking-wider">Memories & Service</span>
+                            <h3 class="h5 mb-3">Honoring Generations: The Evolution of the American Shield</h3>
+                            <p class="text-muted small">A comprehensive look back at the historical milestones and foundational memories shared by retired law enforcement specialists.</p>
+                        </div>
+                        <a href="#" class="text-primary fw-600 text-decoration-none mt-3">Read Briefing <i class="bi bi-arrow-right"></i></a>
+                    </article>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <article class="tactical-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="text-primary fw-600 small d-block mb-2 text-uppercase tracking-wider">Insights Network</span>
+                            <h3 class="h5 mb-3">From Local Beats to Federal Units: Common Technical Ground</h3>
+                            <p class="text-muted small">Unpacking the shared behavioral habits, operational terminology, and background mechanics that unite all badge-carriers.</p>
+                        </div>
+                        <a href="#" class="text-primary fw-600 text-decoration-none mt-3">Read Briefing <i class="bi bi-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Contacts & Resources Section -->
+    <section id="support" class="bg-light border-top border-bottom">
+        <div class="container">
+            <div class="text-center bootstrap-header-container mx-auto mb-5" data-aos="fade-up">
+                <span class="section-badge">National Lifelines</span>
+                <h2 class="h1">Verified Support Networks & Institutional Contacts</h2>
+                <p class="text-muted">Immediate, secure, and authenticated communications lines across premium verified public health and veterans systems.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white p-4 border rounded h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="h6 fw-800 text-primary mb-2">TUNNELS TO TOWERS</h4>
+                            <p class="small text-muted mb-0">Critical housing and institutional support coordination systems.</p>
+                        </div>
+                        <a href="tel:717-987-1931" class="btn btn-sm btn-outline-primary w-100 mt-3 text-dark fw-600" style="border-color:#E2E8F0;"><i class="bi bi-telephone-fill me-2 text-primary"></i>717-987-1931</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="bg-white p-4 border rounded h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="h6 fw-800 text-primary mb-2">VETERANS ADMINISTRATION</h4>
+                            <p class="small text-muted mb-0">Federal healthcare benefits, management pipelines, and resource routers.</p>
+                        </div>
+                        <a href="tel:202-273-5400" class="btn btn-sm btn-outline-primary w-100 mt-3 text-dark fw-600" style="border-color:#E2E8F0;"><i class="bi bi-telephone-fill me-2 text-primary"></i>202-273-5400</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white p-4 border rounded h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="h6 fw-800 text-primary mb-2">COPLINE</h4>
+                            <p class="small text-muted mb-0">A confidential 24/7 hotline answered by vetted retired law enforcement officers.</p>
+                        </div>
+                        <a href="tel:800-267-5463" class="btn btn-sm btn-outline-primary w-100 mt-3 text-dark fw-600" style="border-color:#E2E8F0;"><i class="bi bi-telephone-fill me-2 text-primary"></i>1-800-COPLINE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+		<!-- Secure Connect & Registration Section -->
+    <section id="connect" class="bg-white">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="section-badge">Secure Access Portal</span>
+                    <h2 class="h1 mb-4">Join the National Registry</h2>
+                    <p class="text-muted lead mb-4">Establish your secure node within our verified law enforcement network. Stay informed on cross-jurisdictional updates, tactical publication alerts, and peer networking resources.</p>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li class="mb-3"><i class="bi bi-shield-check text-primary me-2"></i> Verified credentials gatekeeping</li>
+                        <li class="mb-3"><i class="bi bi-journal-text text-primary me-2"></i> Access to digital publication cycles</li>
+                        <li><i class="bi bi-person-lock text-primary me-2"></i> Encrypted profile records management</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="tactical-card p-4 p-sm-5 shadow-sm">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label small fw-600 text-dark">Full Legal Name</label>
+                                <input type="text" class="form-control form-control-tactical" placeholder="Officer John Doe" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-600 text-dark">Secure Email Address</label>
+                                <input type="email" class="form-control form-control-tactical" placeholder="j.doe@agency.gov" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-600 text-dark">Operational Status / Agency Track</label>
+                                <select class="form-select form-control-tactical">
+                                    <option selected>Select operational assignment...</option>
+                                    <option>Active Municipal / Town Police</option>
+                                    <option>Retired Law Enforcement Specialist</option>
+                                    <option>State Trooper / Highway Patrol</option>
+                                    <option>Sheriff's Department Deputy</option>
+                                    <option>Federal Agency Personnel (FBI, DEA, etc.)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-tactical w-100">Submit Access Registration</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+	<!-- Global Tactical Footer System -->
+<footer class="bg-dark-tactical pt-5 pb-4 border-top border-secondary mt-auto">
+
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h3 class="h5 text-white mb-3 text-uppercase tracking-wider">POLICE BLUE <span style="color: #0066FF;">NATION</span></h3>
+                    <p class="small text-white-50 mb-4">A premium neutral open architecture platform dedicated to building foundational unity, mutual support, and secure fellowship for all verified service-shield families nationwide.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50 fs-5 hvr-accent"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white-50 fs-5 hvr-accent"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white-50 fs-5 hvr-accent"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 ms-auto">
+                    <h4 class="h6 text-white text-uppercase fw-600 mb-3 tracking-wider">Quick Navigation</h4>
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none">About Identity</a></li>
+                                <li class="mb-2"><a href="#representation" class="text-white-50 text-decoration-none">Representations</a></li>
+                                <li><a href="#magazines" class="text-white-50 text-decoration-none">Tactical Journals</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2"><a href="#articles" class="text-white-50 text-decoration-none">Intelligence Hub</a></li>
+                                <li class="mb-2"><a href="#support" class="text-white-50 text-decoration-none">National Lines</a></li>
+                                <li><a href="#connect" class="text-white-50 text-decoration-none">Secure Join</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h4 class="h6 text-white text-uppercase fw-600 mb-3 tracking-wider">Operational Compliance</h4>
+                    <p class="small text-white-50 mb-0">This network operates as an independent community hub. It remains completely complementary to regional labor unions, fraternal protection leagues, and specific departmental networks.</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="row pt-2">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-white-50 mb-0">&copy; 2026 Police Blue Nation. All rights secure.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <ul class="list-inline small mb-0">
+                        <li class="list-inline-item me-3"><a href="#" class="text-white-50 text-decoration-none">Privacy Access Policy</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white-50 text-decoration-none">Terms of Registry</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </section>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>
